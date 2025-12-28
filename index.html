@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sakura">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VERCEL | Premium Gaming Store</title>
+    
+    <!-- PERFORMANCE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://firebasestorage.googleapis.com">
+    <link rel="preconnect" href="https://upload.wikimedia.org">
+    <link rel="preconnect" href="https://i.ibb.co">
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES (LOCKED) --- */
+        :root {
+            --font-main: 'Inter', sans-serif;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            /* SAKURA (Default) */
+            --bg-body: #fff0f5;
+            --bg-card: #ffffff;
+            --bg-input: #ffeef2;
+            --text-main: #5c3a45;
+            --text-muted: #9c6b7a;
+            --accent: #ff69b4;
+            --accent-text: #fff;
+            --border: #ffccd5;
+            --nav-bg: rgba(255, 240, 245, 0.98);
+            --shadow: 0 4px 12px rgba(255, 105, 180, 0.15);
+            --success: #25D366;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0f0f12;
+            --bg-card: #1a1a20;
+            --bg-input: #2a2a32;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent: #f5c518;
+            --accent-text: #000;
+            --border: #333;
+            --nav-bg: #0f0f12;
+        }
+
+        [data-theme="light"] {
+            --bg-body: #f4f5f7;
+            --bg-card: #ffffff;
+            --bg-input: #e9ecef;
+            --text-main: #111;
+            --text-muted: #666;
+            --accent: #000;
+            --accent-text: #fff;
+            --border: #ddd;
+            --nav-bg: #f4f5f7;
+        }
+
+        [data-theme="blue"] {
+            --bg-body: #0a1929;
+            --bg-card: #132f4c;
+            --bg-input: #173a5e;
+            --text-main: #e3f2fd;
+            --text-muted: #90caf9;
+            --accent: #2196f3;
+            --accent-text: #fff;
+            --border: #1e4976;
+            --nav-bg: #0a1929;
+        }
+
+        /* --- BASE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
+        
+        html, body { 
+            font-family: var(--font-main); 
+            background: var(--bg-body); 
+            color: var(--text-main); 
+            padding-bottom: 100px; 
+            transition: var(--transition);
+            touch-action: pan-x pan-y;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .flex { display: flex; align-items: center; }
+        .hidden { display: none !important; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            background: var(--nav-bg); backdrop-filter: blur(12px);
+            z-index: 100; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; padding: 0 16px;
+        }
+        .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; color: var(--accent); }
+        .header-icons { display: flex; gap: 12px; align-items: center; }
+        
+        .coin-pill {
+            background: var(--bg-card); border: 1px solid var(--border);
+            padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+            display: flex; align-items: center; gap: 6px; color: var(--text-main);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer;
+        }
+        .coin-icon-svg { width: 18px; height: 18px; }
+
+        .icon-btn { position: relative; color: var(--text-main); display: flex; align-items: center; justify-content: center; }
+        .badge {
+            position: absolute; top: 2px; right: 2px; width: 8px; height: 8px;
+            background: #ff0055; border-radius: 50%; border: 1px solid var(--bg-card);
+            transform: scale(0); transition: transform 0.2s;
+        }
+        .badge.active { transform: scale(1); }
+
+        /* --- HERO BANNER --- */
+        .hero-banner {
+            margin-top: 60px; width: 100%; height: 200px;
+            position: relative; overflow: hidden;
+            background: var(--bg-input);
+        }
+        .hero-img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            filter: none !important; 
+            opacity: 1 !important;
+        }
+        
+        /* --- QUICK ACTIONS --- */
+        .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+        .action-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: 16px 8px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; transition: var(--transition);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        .action-card:active { transform: scale(0.96); }
+        .action-icon-box { width: 32px; height: 32px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+        .action-icon { width: 100%; height: 100%; fill: var(--accent); }
+        .action-text { font-size: 0.8rem; font-weight: 600; color: var(--text-main); }
+
+        /* --- SEARCH --- */
+        .search-wrap { margin: 24px 0; position: relative; width: 100%; display: flex; align-items: center; }
+        .search-input {
+            width: 100%; background: var(--bg-card); border: 1px solid var(--border);
+            padding: 14px 16px 14px 48px; border-radius: var(--radius-lg);
+            color: var(--text-main); font-weight: 500; font-size: 0.95rem;
+            box-shadow: var(--shadow); transition: var(--transition);
+        }
+        .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: var(--text-muted); pointer-events: none; }
+
+        /* --- GAMES GRID --- */
+        .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .game-card { 
+            cursor: pointer; background: var(--bg-card); border-radius: var(--radius-md);
+            overflow: hidden; border: 1px solid var(--border); transition: transform 0.2s;
+            display: flex; flex-direction: column;
+        }
+        .game-card:active { transform: scale(0.98); }
+        .game-img-wrap { width: 100%; aspect-ratio: 1/1; background: var(--bg-input); position: relative; }
+        .game-title { 
+            font-size: 0.75rem; text-align: center; font-weight: 600; padding: 8px 4px;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            overflow: hidden; height: 44px; line-height: 1.2; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* --- PRODUCT PAGE --- */
+        .product-header { position: relative; height: 180px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); overflow: hidden; margin-bottom: 20px; background: var(--bg-input); }
+        .back-btn {
+            position: absolute; top: 20px; left: 16px; 
+            background: rgba(0,0,0,0.6); padding: 8px; border-radius: 50%; color: #fff;
+            backdrop-filter: blur(4px); z-index: 10; cursor: pointer;
+        }
+        .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+        .form-label { font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; display: block; }
+        .form-input {
+            width: 100%; background: var(--bg-card); border: 1px solid var(--border);
+            padding: 12px; border-radius: var(--radius-md); color: var(--text-main);
+            font-size: 0.95rem; transition: 0.2s;
+        }
+        .form-input:focus { border-color: var(--accent); }
+        .form-input.error { border-color: #ff0055; background: #fff0f5; }
+
+        .packs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .pack-card {
+            background: var(--bg-card); padding: 12px; border-radius: var(--radius-md);
+            border: 1px solid var(--border); text-align: center; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 110px; transition: 0.2s;
+        }
+        .pack-card.selected { border: 2px solid var(--accent); background: rgba(255, 105, 180, 0.05); }
+        .pack-img { width: 40px; height: 40px; object-fit: contain; margin-bottom: 8px; display: block; }
+        .pack-name { font-size: 0.85rem; margin-bottom: 4px; line-height: 1.2; font-weight: 600; }
+        .pack-price { font-weight: 800; color: var(--accent); font-size: 1rem; }
+
+        .payment-methods { margin-top: 24px; }
+        .upi-container {
+            background: #fff; border: 1px solid #e0e0e0; border-radius: var(--radius-md);
+            padding: 14px 16px; display: flex; align-items: center; justify-content: center;
+            gap: 12px; cursor: pointer; transition: 0.2s; height: 60px;
+        }
+        .upi-container.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: #fffcfd; }
+        .upi-logo-img { height: 100%; max-height: 32px; width: auto; display: block; object-fit: contain; }
+        
+        .pay-btn {
+            width: 100%; background: var(--accent); color: var(--accent-text);
+            padding: 16px; border-radius: var(--radius-lg); font-weight: 700; font-size: 1rem;
+            margin-top: 24px; box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+            transition: 0.2s;
+        }
+        .pay-btn:active { transform: scale(0.98); }
+
+        /* --- AUTH & PROFILE --- */
+        .auth-box { max-width: 400px; margin: 60px auto; text-align: center; padding: 20px; }
+        .auth-btn { width: 100%; background: var(--accent); color: var(--accent-text); padding: 14px; border-radius: var(--radius-md); font-weight: 700; margin-top: 10px; }
+        .toggle-auth { color: var(--accent); cursor: pointer; font-weight: 600; margin-top: 20px; display: inline-block; }
+
+        .profile-card {
+            background: var(--bg-card); padding: 24px; border-radius: var(--radius-lg);
+            border: 1px solid var(--border); text-align: center; margin-top: 20px;
+        }
+        .profile-avatar {
+            width: 80px; height: 80px; background: var(--bg-input); border-radius: 50%;
+            margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: 800; color: var(--accent);
+        }
+        .profile-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .profile-email { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+        .profile-stat { 
+            background: var(--bg-input); padding: 12px; border-radius: var(--radius-md); 
+            display: inline-block; width: 100%; margin-bottom: 12px;
+        }
+
+        /* --- HISTORY --- */
+        .list-item {
+            background: var(--bg-card); padding: 16px; border-radius: var(--radius-md);
+            border: 1px solid var(--border); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .status-badge { font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-success { background: #d4edda; color: #155724; }
+        .rank-num { font-weight: 900; color: var(--accent); font-size: 1.2rem; width: 30px; }
+
+        /* --- DRAWER --- */
+        .drawer {
+            position: fixed; top: 0; left: -100%; width: 280px; height: 100%;
+            background: var(--bg-body); z-index: 200; border-right: 1px solid var(--border);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 24px; display: flex; flex-direction: column;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+        }
+        .drawer.open { left: 0; }
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4); z-index: 199; display: none; backdrop-filter: blur(2px);
+        }
+        .overlay.open { display: block; }
+        .drawer-link { padding: 14px 0; border-bottom: 1px solid var(--border); font-weight: 500; cursor: pointer; }
+
+        .theme-section { margin-top: auto; }
+        .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .theme-opt { 
+            padding: 10px; text-align: center; border: 1px solid var(--border); 
+            border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
+        }
+        .theme-opt:hover { border-color: var(--accent); }
+
+        /* --- FOOTER --- */
+        .footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--border); margin-top: 40px; background: var(--bg-card); }
+        .footer-socials { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+        .footer-social-icon { width: 28px; height: 28px; fill: var(--text-main); transition: 0.2s; }
+        .footer-social-icon:hover { fill: var(--accent); transform: scale(1.1); }
+        .dev-contact { color: var(--text-muted); font-size: 0.9rem; margin-top: 10px; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- MODAL --- */
+        .modal { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:300; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:0.3s; backdrop-filter: blur(4px); }
+        .modal.active { opacity:1; pointer-events:auto; }
+        .modal-box { background: var(--bg-card); width: 85%; max-width: 360px; padding: 24px; border-radius: var(--radius-lg); text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+        
+        .pay-modal-box {
+            background: #ffffff; width: 100%; height: 100%; position: absolute; top: 0; left: 0;
+            display: flex; flex-direction: column; overflow-y: auto; padding: 24px;
+        }
+        .pay-header { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; color: #111; }
+        .pay-sub { color: #666; font-size: 0.9rem; margin-bottom: 30px; }
+        .qr-frame { 
+            width: 200px; height: 200px; margin: 0 auto 20px; 
+            border: 2px solid #eee; border-radius: 12px; padding: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .qr-img { width: 100%; height: 100%; }
+        .pay-instruction { font-size: 0.9rem; color: #444; margin-bottom: 30px; line-height: 1.5; }
+        
+        .whatsapp-btn {
+            background: var(--success); color: white; border: none; padding: 14px;
+            border-radius: var(--radius-md); font-weight: 700; width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1rem;
+        }
+        .close-pay { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #999; }
+
+        .skeleton { background: linear-gradient(90deg, var(--bg-input) 25%, var(--bg-card) 50%, var(--bg-input) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--radius-md); }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- HEADER -->
+        <header>
+            <div class="flex">
+                <button onclick="toggleDrawer()" style="margin-right: 16px;">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
+                <div class="logo">VERCEL</div>
+            </div>
+            <div class="header-icons">
+                <div class="coin-pill" onclick="openAddCoins()">
+                    <svg class="coin-icon-svg" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" fill="#FBBF24"/>
+                        <circle cx="12" cy="12" r="7" stroke="#B45309" stroke-width="2" stroke-opacity="0.5"/>
+                        <path d="M10.5 8h3l-1.5 8h-1.5z" fill="#B45309"/>
+                    </svg>
+                    <span id="user-coins">0</span>
+                </div>
+                <button class="icon-btn" onclick="openNotifications()">
+                    <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+                    <div id="notif-badge" class="badge"></div>
+                </button>
+                <button class="icon-btn" onclick="toggleAuth()">
+                    <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- DRAWER -->
+        <div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
+        <div class="drawer" id="drawer">
+            <h2 style="margin-bottom: 30px; color: var(--accent);">MENU</h2>
+            <div class="drawer-link" onclick="setView('home')">Home</div>
+            <div class="drawer-link" onclick="loadHistory()">Order History</div>
+            <div class="drawer-link" onclick="openPolicy('termsAndConditions', 'Terms & Conditions')">Terms & Conditions</div>
+            <div class="drawer-link" onclick="openPolicy('refundPolicy', 'Refund Policy')">Refund Policy</div>
+            <div class="drawer-link" onclick="window.location.href='https://wa.me/918413823101'">Contact Support</div>
+            <div class="drawer-link" onclick="if(confirm('Logout?')) { auth.signOut(); window.location.reload(); }">Logout</div>
+            
+            <div class="theme-section">
+                <p style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Appearance</p>
+                <div class="theme-grid">
+                    <div class="theme-opt" onclick="changeTheme('sakura')" style="border-left:4px solid #ff69b4;">Sakura</div>
+                    <div class="theme-opt" onclick="changeTheme('dark')" style="border-left:4px solid #333;">Dark</div>
+                    <div class="theme-opt" onclick="changeTheme('light')" style="border-left:4px solid #ddd;">Light</div>
+                    <div class="theme-opt" onclick="changeTheme('blue')" style="border-left:4px solid #2196f3;">Blue</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTH VIEW -->
+        <div id="auth-view" class="container hidden" style="margin-top: 80px;">
+            <div class="auth-box">
+                <h2 id="auth-title" style="margin-bottom: 8px;">Welcome</h2>
+                <p style="color:var(--text-muted); margin-bottom:24px;">Login to access wallet</p>
+                <input type="text" id="username" placeholder="Username" class="form-input hidden" style="margin-bottom:12px;">
+                <input type="email" id="email" placeholder="Email" class="form-input" style="margin-bottom:12px;">
+                <input type="password" id="password" placeholder="Password" class="form-input">
+                <button class="auth-btn" id="auth-action-btn" onclick="handleAuth()">Sign In</button>
+                <div class="toggle-auth" onclick="switchAuthMode()">Create an Account</div>
+                <p id="auth-msg" style="margin-top:10px; font-size:0.8rem; color:red;"></p>
+            </div>
+        </div>
+
+        <!-- PROFILE VIEW (FIXED) -->
+        <div id="profile-view" class="container hidden" style="margin-top: 80px;">
+            <div class="auth-box">
+                <div class="profile-card">
+                    <div class="profile-avatar" id="p-avatar">?</div>
+                    <h2 class="profile-name" id="p-name">User</h2>
+                    <p class="profile-email" id="p-email">user@email.com</p>
+                    
+                    <div class="profile-stat">
+                        <div style="font-size:0.8rem; color:var(--text-muted);">Wallet Balance</div>
+                        <div style="font-size:1.5rem; font-weight:800; color:var(--accent);" id="p-wallet">0</div>
+                    </div>
+
+                    <button class="auth-btn" style="background:transparent; border:1px solid var(--border); color:var(--text-main);" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOME VIEW -->
+        <div id="home-view">
+            <div class="hero-banner">
+                <img id="hero-img" src="" alt="Banner" class="hero-img skeleton" loading="eager" fetchpriority="high">
+                <div class="hero-overlay" style="display:none;"></div>
+            </div>
+
+            <div class="container">
+                <div class="quick-actions">
+                    <div class="action-card" onclick="openAddCoins()">
+                        <div class="action-icon-box">
+                            <svg class="action-icon" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                        </div>
+                        <span class="action-text">Add Coins</span>
+                    </div>
+                    <div class="action-card" onclick="loadHistory()">
+                        <div class="action-icon-box">
+                            <svg class="action-icon" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                        </div>
+                        <span class="action-text">History</span>
+                    </div>
+                    <div class="action-card" onclick="loadRankings()">
+                        <div class="action-icon-box">
+                            <svg class="action-icon" viewBox="0 0 24 24"><path d="M16 11V3H8v6H2v12h20V11h-6zm-6-6h4v14h-4V5zm-6 6h4v8H4v-8zm16 8h-4v-6h4v6z"/></svg>
+                        </div>
+                        <span class="action-text">Ranking</span>
+                    </div>
+                </div>
+
+                <div class="search-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <input type="text" class="search-input" placeholder="Search games..." onkeyup="filterGames(this.value)">
+                </div>
+
+                <h3 style="margin-bottom:12px;">Trending Games</h3>
+                <div class="games-grid" id="games-grid">
+                    <div class="skeleton" style="aspect-ratio:1/1;"></div>
+                    <div class="skeleton" style="aspect-ratio:1/1;"></div>
+                    <div class="skeleton" style="aspect-ratio:1/1;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT VIEW -->
+        <div id="product-view" class="hidden">
+            <div class="product-header">
+                <div class="back-btn" onclick="setView('home')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </div>
+                <img id="prod-banner" src="" class="skeleton" loading="lazy">
+            </div>
+            <div class="container">
+                <h2 id="prod-title" style="margin-bottom:6px;">Loading...</h2>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:24px;">Instant Delivery • Official</p>
+
+                <div class="input-group">
+                    <div>
+                        <label class="form-label">Player ID</label>
+                        <input type="tel" id="user-id" placeholder="e.g. 12345678" class="form-input">
+                    </div>
+                    <div>
+                        <label class="form-label">Zone ID</label>
+                        <input type="tel" id="zone-id" placeholder="e.g. 1234" class="form-input">
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom:12px; font-size:1rem;">Select Pack</h3>
+                <div class="packs-grid" id="packs-grid"></div>
+
+                <div class="payment-methods">
+                    <h3 style="margin-bottom:12px; font-size:1rem;">Payment Method</h3>
+                    <div class="upi-container selected">
+                        <img class="upi-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI">
+                    </div>
+                </div>
+
+                <button class="pay-btn" onclick="processPayment()">PROCEED TO PAY</button>
+            </div>
+        </div>
+
+        <!-- HISTORY & RANKING VIEWS -->
+        <div id="history-view" class="container hidden" style="margin-top:80px;">
+            <div class="flex" style="margin-bottom:20px;">
+                <button onclick="setView('home')" style="margin-right:12px; font-size:1.5rem;">←</button>
+                <h2>Order History</h2>
+            </div>
+            <div id="history-list"></div>
+        </div>
+
+        <div id="ranking-view" class="container hidden" style="margin-top:80px;">
+            <div class="flex" style="margin-bottom:20px;">
+                <button onclick="setView('home')" style="margin-right:12px; font-size:1.5rem;">←</button>
+                <h2>Top Spenders</h2>
+            </div>
+            <div id="ranking-list"></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="dev-contact" style="margin-bottom:16px;">Contact Dev</div>
+            <div class="footer-socials">
+                <a href="https://instagram.com/growtex_builds" target="_blank">
+                    <svg class="footer-social-icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://wa.me/918413823101" target="_blank">
+                    <svg class="footer-social-icon" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></path></svg>
+                </a>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">&copy; 2025 VERCEL Store.</p>
+        </div>
+    </div>
+
+    <!-- ADD COINS MODAL -->
+    <div class="modal" id="add-coins-modal">
+        <div class="modal-box">
+            <h3 style="margin-bottom:10px;">Add Coins</h3>
+            <p style="color:var(--text-muted); margin-bottom:15px; font-size:0.9rem;">Min: 10 | Max: 10,000</p>
+            <input type="number" id="coin-amount" placeholder="Amount (₹)" class="form-input" min="10" max="10000">
+            <button onclick="proceedCoinPayment()" class="pay-btn" style="margin-top:10px;">Proceed</button>
+            <button onclick="closeModal()" style="margin-top:10px; color:var(--text-muted); background:none; border:none;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- GENERAL MODAL -->
+    <div class="modal" id="msg-modal">
+        <div class="modal-box">
+            <h3 id="msg-title" style="margin-bottom:10px;">Message</h3>
+            <p id="msg-body" style="color:var(--text-muted); margin-bottom:20px; line-height:1.5;">Details here</p>
+            <button onclick="closeModal()" class="auth-btn">Okay</button>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal" id="payment-modal">
+        <div class="pay-modal-box">
+            <div class="close-pay" onclick="closeModal()">✕</div>
+            <div class="pay-header">Complete Payment</div>
+            <p class="pay-sub" id="pay-summary">Loading details...</p>
+            
+            <div class="qr-frame">
+                <img id="qr-code-img" class="qr-img" src="" alt="QR Code">
+            </div>
+            
+            <p class="pay-instruction">
+                1. Scan the QR code with any UPI app.<br>
+                2. After payment, click below to verify.
+            </p>
+            
+            <button class="whatsapp-btn" onclick="verifyOnWhatsApp()">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></path></svg>
+                Verify on WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getDatabase, ref, onValue, set, push, get, child, query, limitToLast, orderByChild } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZii2WYooTCpiEu1NGphPNroyZqPP_zXM",
+            authDomain: "luxe-diamonds-recharge.firebaseapp.com",
+            databaseURL: "https://luxe-diamonds-recharge-default-rtdb.firebaseio.com",
+            projectId: "luxe-diamonds-recharge",
+            storageBucket: "luxe-diamonds-recharge.firebasestorage.app",
+            messagingSenderId: "630043178358",
+            appId: "1:630043178358:web:566b63670f5856a6aa3657"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        let currentUser = null;
+        let activeGame = null;
+        let selectedPack = null;
+        let gamesCache = null;
+        let isSignup = false;
+        let currentOrderDetails = null;
+
+        // FIXED: Games to completely remove from User View
+        const BLOCKED_GAMES = [
+            "Lelo mu me", "Mobile legends", "Mlbb Normal Packs", "Genshin impact", 
+            "Honor Of Kings", "BGMI", "Double Diamonds", "Weekly pass", 
+            "Event packs", "Netflix subscription", "Mlbb Large packs", "YouTube Premium"
+        ];
+
+        const savedTheme = localStorage.getItem('theme') || 'sakura';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        window.changeTheme = (t) => {
+            document.documentElement.setAttribute('data-theme', t);
+            localStorage.setItem('theme', t);
+            if(currentUser) set(ref(db, `users/${currentUser.uid}/theme`), t);
+        };
+
+        window.toggleAuth = () => {
+            if(currentUser) setView('profile'); // FIX: Open profile instead of logout
+            else setView('auth');
+        };
+
+        window.handleProfileClick = () => window.toggleAuth();
+
+        window.logout = () => {
+            if(confirm("Logout?")) {
+                auth.signOut();
+                window.location.reload();
+            }
+        };
+
+        window.switchAuthMode = () => {
+            isSignup = !isSignup;
+            document.getElementById('auth-title').innerText = isSignup ? "Create Account" : "Welcome Back";
+            document.getElementById('auth-action-btn').innerText = isSignup ? "Sign Up" : "Sign In";
+            document.getElementById('username').classList.toggle('hidden', !isSignup);
+        };
+
+        window.handleAuth = () => {
+            const e = document.getElementById('email').value;
+            const p = document.getElementById('password').value;
+            const u = document.getElementById('username').value;
+            const msg = document.getElementById('auth-msg');
+
+            if(isSignup) {
+                if(!u) return msg.innerText = "Username is required";
+                createUserWithEmailAndPassword(auth, e, p)
+                    .then((cred) => {
+                        updateProfile(cred.user, { displayName: u }).then(() => {
+                            set(ref(db, `users/${cred.user.uid}`), { username: u, email: e, wallet: 0 });
+                            setView('home');
+                        });
+                    })
+                    .catch(err => msg.innerText = err.message);
+            } else {
+                signInWithEmailAndPassword(auth, e, p)
+                    .then(() => setView('home'))
+                    .catch(err => msg.innerText = err.message);
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if(user) {
+                // Populate Profile
+                document.getElementById('p-email').innerText = user.email;
+                document.getElementById('p-name').innerText = user.displayName || "User";
+                document.getElementById('p-avatar').innerText = (user.displayName || "U").charAt(0).toUpperCase();
+
+                onValue(ref(db, `users/${user.uid}/wallet`), snap => {
+                    const bal = snap.val() || 0;
+                    document.getElementById('user-coins').innerText = bal;
+                    document.getElementById('p-wallet').innerText = bal;
+                });
+                onValue(ref(db, `notifications/${user.uid}`), snap => {
+                    if(snap.val()) document.getElementById('notif-badge').classList.add('active');
+                });
+            }
+        });
+
+        // GAMES DATA (With Filter)
+        onValue(ref(db, 'games'), (snap) => {
+            const data = snap.val();
+            if(data) {
+                gamesCache = Object.values(data).filter(g => 
+                    g.active !== false && !BLOCKED_GAMES.some(blocked => g.name.toLowerCase().includes(blocked.toLowerCase()))
+                );
+                renderGames(gamesCache);
+            } else {
+                document.getElementById('games-grid').innerHTML = '<p>No games found.</p>';
+            }
+        });
+
+        onValue(ref(db, 'heroBanner'), (snap) => {
+            if(snap.val()) document.getElementById('hero-img').src = snap.val();
+        });
+
+        function renderGames(list) {
+            const grid = document.getElementById('games-grid');
+            grid.innerHTML = list.map(g => `
+                <div class="game-card" onclick="openGame(${g.id})">
+                    <div class="game-img-wrap">
+                        <img src="${g.img}" alt="${g.name}" loading="lazy" decoding="async">
+                    </div>
+                    <div class="game-title">${g.name}</div>
+                </div>
+            `).join('');
+        }
+
+        window.openGame = async (gameId) => {
+            const game = gamesCache.find(g => g.id == gameId);
+            if(!game) return;
+            activeGame = game;
+            
+            document.getElementById('prod-title').innerText = game.name;
+            document.getElementById('prod-banner').src = game.banner || game.img;
+            document.getElementById('packs-grid').innerHTML = '<p>Loading packs...</p>';
+            
+            const snap = await get(child(ref(db), `packs/${gameId}`));
+            const packs = snap.val() || [];
+            
+            document.getElementById('packs-grid').innerHTML = packs.map((p, idx) => `
+                <div class="pack-card" id="pack-${idx}" onclick="selectPack(${idx}, '${p.name}', ${p.price})">
+                    <div class="pack-name">${p.name}</div>
+                    <div class="pack-price">₹${p.price}</div>
+                </div>
+            `).join('');
+            
+            setView('product');
+        };
+
+        window.selectPack = (idx, name, price) => {
+            selectedPack = { name, price };
+            document.querySelectorAll('.pack-card').forEach(el => el.classList.remove('selected'));
+            document.getElementById(`pack-${idx}`).classList.add('selected');
+        };
+
+        // ADD COINS LOGIC (FIXED)
+        window.openAddCoins = () => {
+            if(!currentUser) return showModal("Login Required", "Please sign in.");
+            document.getElementById('add-coins-modal').classList.add('active');
+        };
+
+        window.proceedCoinPayment = () => {
+            const amount = parseInt(document.getElementById('coin-amount').value);
+            if(!amount || amount < 10 || amount > 10000) return alert("Enter amount between 10 - 10000");
+            
+            document.getElementById('add-coins-modal').classList.remove('active');
+            
+            currentOrderDetails = { 
+                type: 'COINS', 
+                amount: amount, 
+                desc: `${amount} Coins`,
+                email: currentUser.email, 
+                username: currentUser.displayName 
+            };
+            showPaymentGateway(amount, `${amount} Coins`);
+        };
+
+        // GAME PAYMENT
+        window.processPayment = () => {
+            if(!currentUser) return showModal("Login Required", "Please sign in to continue.");
+            if(!selectedPack) return showModal("Select Pack", "Please select a top-up pack.");
+            
+            const userId = document.getElementById('user-id').value.trim();
+            const zoneId = document.getElementById('zone-id').value.trim();
+            
+            if(!userId) return showModal("Missing ID", "Player ID is required.");
+            if(!zoneId) {
+                document.getElementById('zone-id').focus();
+                document.getElementById('zone-id').classList.add('error');
+                return showModal("Missing Zone ID", "Zone ID is strictly required.");
+            }
+
+            currentOrderDetails = { 
+                type: 'PACK', 
+                game: activeGame.name, 
+                pack: selectedPack.name, 
+                amount: selectedPack.price, 
+                playerId: userId, 
+                zoneId: zoneId,
+                email: currentUser.email,
+                username: currentUser.displayName || "User"
+            };
+            showPaymentGateway(selectedPack.price, selectedPack.name);
+        };
+
+        function showPaymentGateway(amount, desc) {
+            document.getElementById('pay-summary').innerText = `${desc} - ₹${amount}`;
+            const upiString = `upi://pay?pa=caiusakami@fam&pn=VercelStore&am=${amount}&cu=INR`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+            document.getElementById('qr-code-img').src = qrUrl;
+            document.getElementById('payment-modal').classList.add('active');
+        }
+
+        window.verifyOnWhatsApp = () => {
+            if(!currentOrderDetails) return;
+            const orderRef = push(ref(db, `orders/${currentUser.uid}`));
+            const orderId = orderRef.key;
+
+            const order = {
+                id: orderId,
+                uid: currentUser.uid,
+                status: "PENDING",
+                date: new Date().toISOString(),
+                ...currentOrderDetails
+            };
+
+            set(orderRef, order).then(() => {
+                const msg = `Hey 👋 VERCEL Store,\nI have paid ₹${order.amount} for ${order.desc || order.pack}.\n\nOrder ID: ${orderId}\nName: ${order.username}\nEmail: ${order.email}\n\nHere is my payment screenshot.`;
+                const waUrl = `https://wa.me/918413823101?text=${encodeURIComponent(msg)}`;
+                window.location.href = waUrl;
+                closeModal();
+            });
+        };
+
+        // POLICIES (FIXED)
+        window.openPolicy = async (key, title) => {
+            const snap = await get(ref(db, `settings/${key}`));
+            showModal(title, snap.val() || "Policy not updated yet.");
+            document.getElementById('drawer').classList.remove('open');
+            document.getElementById('overlay').classList.remove('open');
+        };
+
+        window.loadHistory = () => {
+            if(!currentUser) return showModal("Login Required", "Sign in to view orders.");
+            onValue(ref(db, `orders/${currentUser.uid}`), (snap) => {
+                const data = snap.val();
+                const list = document.getElementById('history-list');
+                if(!data) { 
+                    list.innerHTML = "<p style='text-align:center; color:var(--text-muted)'>No orders found.</p>"; 
+                } else {
+                    list.innerHTML = Object.values(data).reverse().map(o => `
+                        <div class="list-item">
+                            <div>
+                                <div style="font-weight:700">${o.type === 'COINS' ? 'Wallet Topup' : o.game}</div>
+                                <div style="font-size:0.8rem; color:var(--text-muted)">${o.desc || o.pack}</div>
+                            </div>
+                            <div style="text-align:right">
+                                <div class="status-badge status-${o.status.toLowerCase()}">${o.status}</div>
+                                <div style="font-size:0.9rem; font-weight:700; margin-top:4px;">₹${o.amount}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                setView('history');
+            });
+        };
+
+        window.loadRankings = async () => {
+            const list = document.getElementById('ranking-list');
+            list.innerHTML = '<p style="text-align:center">Loading live data...</p>';
+            setView('ranking');
+            try {
+                const snap = await get(ref(db, 'orders'));
+                const allOrders = snap.val();
+                if(!allOrders) throw new Error("No data");
+                const totals = {};
+                Object.keys(allOrders).forEach(uid => {
+                    const orders = Object.values(allOrders[uid]);
+                    totals[uid] = orders.reduce((sum, o) => sum + (parseInt(o.amount)||0), 0);
+                });
+                const sorted = Object.entries(totals).sort(([,a], [,b]) => b - a).slice(0, 10);
+                list.innerHTML = sorted.map((item, i) => `
+                    <div class="list-item">
+                        <div class="flex">
+                            <span class="rank-num">${i + 1}</span>
+                            <span>User_${item[0].slice(0,5)}</span>
+                        </div>
+                        <span style="font-weight:700">₹${item[1].toLocaleString()}</span>
+                    </div>
+                `).join('');
+            } catch(e) {
+                list.innerHTML = "<p style='text-align:center'>No rankings available yet.</p>";
+            }
+        };
+
+        window.filterGames = (term) => {
+            if(!gamesCache) return;
+            const filtered = gamesCache.filter(g => g.name.toLowerCase().includes(term.toLowerCase()));
+            renderGames(filtered);
+        };
+
+        window.toggleDrawer = () => {
+            const drawer = document.getElementById('drawer');
+            const overlay = document.getElementById('overlay');
+            const isOpen = drawer.classList.contains('open');
+            if(isOpen) {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+            } else {
+                drawer.classList.add('open');
+                overlay.classList.add('open');
+            }
+        };
+
+        window.setView = (id) => {
+            document.querySelectorAll('[id$="-view"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`${id}-view`).classList.remove('hidden');
+            document.getElementById('drawer').classList.remove('open');
+            document.getElementById('overlay').classList.remove('open');
+            window.scrollTo(0,0);
+        };
+
+        window.openNotifications = () => {
+            if(!currentUser) return showModal("Access Denied", "Please login.");
+            document.getElementById('notif-badge').classList.remove('active');
+            get(ref(db, `notifications/${currentUser.uid}`)).then(snap => {
+                const data = snap.val();
+                if(!data) return showModal("Notifications", "No new messages.");
+                const latest = Object.values(data).pop();
+                showModal(latest.title || "Update", latest.body);
+                set(ref(db, `notifications/${currentUser.uid}`), null);
+            });
+        };
+
+        window.showModal = (t, b) => {
+            document.getElementById('msg-title').innerText = t;
+            document.getElementById('msg-body').innerText = b;
+            document.getElementById('msg-modal').classList.add('active');
+        };
+        window.closeModal = () => {
+            document.querySelectorAll('.modal').forEach(el => el.classList.remove('active'));
+        };
+
+    </script>
+</body>
+</html>
